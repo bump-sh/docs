@@ -50,3 +50,7 @@ This custom property lets you change the display name of your OpenAPI tags. Find
 ## Define role requirements (`x-rolesRequirements`)
 
 This custom property specifies which roles or permissions are required to access an endpoint. Find out more in our [dedicated section](/help/specification-support/roles-requirements).
+
+## Describe enum values (`x-enumDescriptions`)
+
+This custom property lets you add a description to each value of an enum. Find out more in our [dedicated section](/help/specification-support/enum-descriptions).
