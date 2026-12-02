@@ -19,9 +19,9 @@ Each row is one tool call, with the following columns:
 - **Date**: when the tool was called.
 - **State**: `Success` or `Error`. Error details can be found by clicking on a row.
 - **Duration**: execution time of the tool.
-- **Source**: where the call came from.
+- **Source**: where the call came from, shown once [**Agent**](/help/mcp-servers/agent-chat-widget-headless-client/) is turned on.
   - `MCP`: the tool was called through the MCP server by an AI tool connected over the MCP protocol (Claude, Cursor, ChatGPT, etc.).
-  - `Agent`: the tool was called through the agent endpoint. 
+  - `Agent`: the tool was called through the agent endpoint.
 - **Custom analytics**: any data you chose to surface for that tool by defining `analytics` in your workflow document. See [Custom analytics](#custom-analytics) below.
 
 You can click on a specific log to get more information about its run. 
