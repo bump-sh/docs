@@ -90,6 +90,7 @@
     - question: Can I use my own domain?
       answer: |
         Yes, on every plan. Create a CNAME record pointing to `custom.bump.sh` for a documentation or a hub, then enable the custom domain in the settings. SSL certificates are issued automatically. MCP servers use a CNAME to `custom.run.bump.sh`. See [custom domains](/help/customization-options/custom-domains/).
+    # TODO: define which plan gives access to editing the CSS variables from the settings, then update "Custom plans" below.
     - question: Can I customize the look of my documentation?
       answer: |
         Yes. You can set the color scheme, logo, favicon and social image, with a dedicated logo and color for dark mode. Custom plans can go further with CSS variables. Navigation can be organized by path, by tag, or into custom sections with `x-tagGroups`. See [branding customization](/help/customization-options/color-logo-meta-images/).
