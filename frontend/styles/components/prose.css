@@ -57,7 +57,9 @@
     color: var(--text-secondary);
   }
 
-  .prose img {
+  .prose img,
+  .prose video {
+    height: auto;
     border: var(--hairline);
     border-radius: var(--radius-md);
     max-height: 600px;
