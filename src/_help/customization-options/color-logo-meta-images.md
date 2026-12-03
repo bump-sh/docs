@@ -56,64 +56,81 @@ It is advisable not to exceed a width of 1200px and to maintain the height betwe
 
 ## Advanced customization through CSS variables
 
-> Deep customization options are available in our [custom plans](https://bump.sh/pricing/).
+Bump.sh offers deeper customization options, offering full control of your branding. It makes your Bump.sh doc portal truly blend in with your platform.
+
+CSS variables go further than the settings above: fonts, text, headings, page background and code blocks. You can edit them from the settings of your documentation or hub.
+
+> If you customize fonts, choose widely available fonts and always end with a generic fallback (`sans-serif`, `serif` or `monospace`): your readers may not have your font installed.
 {: .info}
 
-Bump.sh offers deeper customization options, offering full control of your branding. It makes your Bump.sh doc portal truly blend in with your platform. 
+### What the CSS variables change
 
-Custom CSS can be added either through a [reverse proxy](/help/customization-options/embed-mode/#configure-your-proxy) you've set up (by injecting these variables in the [`head` section of documentation](/help/customization-options/head-injection-analytics-tools-integration/#how-to)), or managed by Bump.sh. Feel free to [contact us](mailto:hello@bump.sh) so we can assist you.
+A documentation customized with these CSS variables in the light theme, and where each of them applies:
 
-> If you customize fonts, make sure to use a font that is available on the user's device, or loaded in your custom headers.
+![Image of a customized documentation, with each group of CSS variables pointing to the part of the page it styles](/docs/images/help/css-variables.png)
+
+```css
+--font-family: "Helvetica Neue", Arial, sans-serif;
+--heading-font-family: Impact, "Arial Black", sans-serif;
+--code-font-family: Menlo, Monaco, "Courier New", monospace;
+--text-color: #3a1d4a;
+--title-color: #4a148c;
+--page-background-color: #fff1e6;
+--page-background: #fff1e6;
+--code-background-color: #2a0d3d;
+--code-text-color: #ffb36b;
+```
+
+- **Headings** use Impact in purple (`--heading-font-family`, `--title-color`).
+- **Body text** uses Helvetica Neue in dark purple (`--font-family`, `--text-color`).
+- **The page background** turns peach (`--page-background-color`, `--page-background`).
+- **Code blocks and examples** get a purple background with orange text (`--code-background-color`, `--code-text-color`, `--code-font-family`).
+
+The links, the active navigation entry and the "Ask AI" button keep the primary color: it comes from the [color scheme](#color) setting.
+
+### Edit the CSS variables from the settings
+
+> Editing CSS variables from the settings is in beta and available on request: [contact us](mailto:hello@bump.sh) to enable it for your organization.
 {: .info}
 
-### Supported variables
+From the "Customize UI" tab in your documentation settings, the "CSS variables" section lists every customizable variable with its current value, one declaration per line:
 
-You can safely customize the style of your doc portal using these CSS variables:
+![Image of the CSS variables section of the Customize UI settings](/docs/images/help/css-variables-settings.png)
+
+The "Light" and "Dark" tabs hold the values of each theme. Edit the values you want to change, then save: only the values which differ from the defaults are saved. To go back to a default value, set it back or delete its line.
+
+#### Customizable variables
 
 | Variable | Role |
 | --- | --- |
 | `--font-family` | the global font family |
-| `--heading-font-family` | the font family used for headings (h1, h2, h3, ...). If none is defined, the global font family is used |
+| `--heading-font-family` | the font family used for headings (h1, h2, h3, ...) |
 | `--code-font-family` | the font family used for code blocks and examples |
-| `--doc-base-color` | the primary color, used for links, buttons and verb pills. Can also be set in the documentation or hub settings |
-| `--doc-soft-color` | the soft tint used for the active navigation entry, selection, labels and chips |
 | `--text-color` | the color used for body text |
 | `--title-color` | the color used for headings |
 | `--page-background-color` | the page background color |
-| `--page-background` | the full page background. Also accepts a gradient |
+| `--page-background` | the full page background |
 | `--code-background-color` | the background color of code blocks and examples, dark in both themes |
 | `--code-text-color` | the text color of code blocks and examples, dark in both themes |
-| `--doc-font-size` | the global font size. The default value is 14px |
-| `--code-font-size` | the font size used on code blocks and examples. The default value is 12px |
-| `--nav-font-size` | the font size used on side and top navigation bars. The default value is 14px |
-| `--doc-font-weight` | the default font weight. The default value is 500 |
-| `--nav-font-weight` | the font weight used on side and top navigation bars. The default value is 500 |
-| `--logo-width` | the logo width, if the default width doesn't fit your logo |
-| `--logo-height` | the logo height, if the default height doesn't fit your logo |
 
-### How overrides are applied
+The primary color (`--doc-base-color`) is set with the [color scheme](#color) setting.
 
-- Any override you declare wins over default values, as long as it isn't placed in a CSS `@layer`.
-- `:root` styles the light theme. The dark theme keeps its own default values unless your override is scoped under `.dark-theme`:
+#### Accepted values
 
-```css
-:root {
-  --doc-base-color: #1c64f2;
-}
+A value can be made of colors (`#1c64f2`, `rebeccapurple`), numbers and sizes (`16px`, `1.2`), keywords, quoted font names, and lists of them separated by commas (`"Roboto", sans-serif`).
 
-.dark-theme {
-  --doc-base-color: #76a9fa;
-}
-```
+> Functions such as `rgb()`, `linear-gradient()`, `var()` or `url()` and the `!important` flag are not accepted. When a line declares an unknown variable or an invalid value, an error is displayed and nothing is saved.
+{: .info}
 
-You could also apply your own custom CSS, but keep in mind:
+### Customize through your own CSS
 
-- We don't guarantee the stability of HTML or CSS class names
-- Custom overrides might break if we update the rendering engine
+<!-- TODO: define which plan gives access to editing the CSS variables from the settings, then update "custom plans" below. -->
 
-The [Embed mode](/help/customization-options/embed-mode/) is an even more advanced way to integrate Bump.sh with your existing doc sites and branding.
+These CSS variables cover most branding needs. If your design requires more, such as hiding the "Powered by Bump.sh" logo or applying your own borders, custom CSS is available with our [custom plans](https://bump.sh/pricing/).
 
-We are always open to adding more customization options: if you need to customize other parts of the UI, just [send us a message](mailto:hello@bump.sh) and we'll add the required CSS variables.
+
+> [Contact us](mailto:hello@bump.sh) to discuss your needs: we'll help you set it up.
+{: .success}
 
 ## Hub customization
 
