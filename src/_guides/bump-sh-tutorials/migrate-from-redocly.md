@@ -135,3 +135,4 @@ To help you with your migration, here is a full list of the extensions Redocly s
 | Schema    | `x-extendedDiscriminator`    | ❌      | Discriminator is confusing, poorly supported, and best avoided. Use oneOf instead.                                             |
 | Schema    | `x-additionalPropertiesName` | ❌      | Both additionalProperties and newer unresolvedProperties now accept a schema that can contain this extra information and more. |
 | Schema    | `x-explicitMappingOnly`      | ❌      | Discriminator is confusing, poorly supported, and best avoided. Use oneOf instead.                                             |
+| Schema    | `x-enumDescriptions`         | ✅      | Describe each value of an enum. See [Enum descriptions](/help/specification-support/enum-descriptions/).                         |
