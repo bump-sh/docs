@@ -47,5 +47,5 @@ Bridgetown.configure do |config|
   init :"bridgetown-svg-inliner"
   init :bridgetown_internal_markdown_links
 
-  config.internal_markdown_links.collections = ["pages", "help", "guides", "product-updates"]
+  config.internal_markdown_links.collections = ["pages", "help", "guides", "product-updates", "specifications"]
 end
