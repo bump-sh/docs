@@ -9,7 +9,7 @@ date: 2024-07-10
 - TOC
 {:toc}
 
-Examples and defaults are a change to demonstrate some potential input and output values. Examples are particularly useful at showing off parameters, headers, requests, responses, and various other bits of OpenAPI, which is handy for creating API documentation. These They can also be read by tools and libraries for other purposes, like an [API mocking tool][microcks] can use sample values to generate mock requests.
+Examples and defaults are a change to demonstrate some potential input and output values. Examples are particularly useful at showing off parameters, headers, requests, responses, and various other bits of OpenAPI, which is handy for creating API documentation. These They can also be read by tools and libraries for other purposes, like an [API mocking tool](_guides/bump-sh-tutorials/mocking-with-microcks.md) can use sample values to generate mock requests.
 
 # Examples
 
@@ -251,7 +251,7 @@ When you get the hang of when to use what sort of examples they can be really po
 2. Media Type examples can then optionally be added to help with mocking, and documenting more complex APIs if the computed schema examples are not good enough.
 3. Parameter examples don't particularly matter how you do it, especially if its all being defined inline (not using $ref) so do whichever. 
 
-Some mocking tools [like Microcks][microcks] might prefer you use named examples, and match up your parameters, requests, and responses to help match up expected inputs with matching outputs, but that is not something you need to think about unless you are planning to use those tools.
+Some mocking tools [like Microcks](_guides/bump-sh-tutorials/mocking-with-microcks.md) might prefer you use named examples, and match up your parameters, requests, and responses to help match up expected inputs with matching outputs, but that is not something you need to think about unless you are planning to use those tools.
 
 ## Example of All Examples
 
@@ -312,8 +312,6 @@ Hopefully this will help you create useful examples that can be used by all sort
 
 > If you are working with generated OpenAPI documents that you cannot edit, you can use [Overlays to add the examples in later](_guides/openapi/augmenting-generated-openapi.md).
 {: .info }
-
-[microcks]: _guides/bump-sh-tutorials/mocking-with-microcks.md
 
 # Defaults
 
